@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a2d" />
+    <meta name="description" content="ScholarBase school management dashboard overview." />
+    <title>ScholarBase | Executive Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./dist/styles.css" />
+  </head>
+  <body class="font-sans antialiased">
+    <div class="min-h-screen lg:pl-68">
+      <aside class="bg-navy text-slate-300 lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-68 lg:flex-col">
+        <div class="flex h-19 shrink-0 items-center gap-3 px-5 lg:px-6">
+          <div class="grid size-10 shrink-0 place-items-center rounded-xl bg-green text-sm font-extrabold text-white">SB</div>
+          <div>
+            <p class="text-sm font-extrabold tracking-[0.02em] text-white">ScholarBase</p>
+            <p class="mt-0.5 text-[11px] text-slate-400">School SaaS · NG</p>
+          </div>
+          <span class="ml-auto rounded-full border border-white/10 px-2 py-1 text-[10px] font-bold text-emerald-300 lg:hidden">ADMIN</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:overflow-y-auto lg:px-4 lg:pb-4">
+          <a href="#overview" aria-current="page" class="shrink-0 rounded-lg bg-green px-3.5 py-2.5 text-[13px] font-bold text-white lg:mb-1">Overview Dashboard</a>
+          <a href="pages/portal.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">School Portal</a>
+          <a href="pages/members.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">Members &amp; ID Cards</a>
+          <a href="pages/fees.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">School Fees &amp; Debtors</a>
+          <a href="pages/results.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">Report Cards &amp; Results</a>
+          <a href="pages/parents.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">Parent Alerts &amp; Portal</a>
+          <a href="pages/resources.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">Teaching Resources</a>
+          <a href="pages/library.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">School Library &amp; Policies</a>
+          <a href="pages/admin.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">Admin cPanel</a>
+          <a href="pages/billing.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">Termly SaaS Billing</a>
+          <a href="pages/pricing.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:bg-white/8 hover:text-white">Public Pricing &amp; Signup</a>
+        </nav>
+
+        <div class="hidden shrink-0 p-4 lg:block">
+          <div class="rounded-xl border border-white/5 bg-white/6 px-3.5 py-3">
+            <p class="text-xs font-bold text-white">Crestview Academy</p>
+            <p class="mt-1 text-[11px] text-slate-400">1st Term · 2026/2027</p>
+            <p class="mt-2 flex items-center gap-1.5 text-[11px] font-bold text-emerald-300"><span class="size-2 rounded-full bg-emerald-400"></span>Subscription Active</p>
+          </div>
+        </div>
+      </aside>
+
+      <main id="overview" aria-label="Executive overview" class="min-w-0">
+        <header class="flex min-h-19 flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-4 sm:px-7 lg:px-8">
+          <h1 class="text-lg font-extrabold leading-tight text-ink sm:text-xl">Crestview International Academy <span class="hidden text-slate-400 sm:inline">—</span><span class="block text-sm font-semibold text-slate-500 sm:inline sm:font-extrabold sm:text-ink">Executive Overview</span></h1>
+          <div class="flex items-center gap-2">
+            <a href="pages/pricing.html" class="inline-flex h-10 items-center rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 text-xs font-bold text-emerald-800 transition-colors hover:bg-emerald-100 sm:px-4">★ <span class="ml-1.5">Public Pricing</span></a>
+            <a href="pages/fees.html#record-payment" class="inline-flex h-10 items-center rounded-lg bg-navy px-3.5 text-xs font-bold text-white transition-colors hover:bg-slate-800 sm:px-4">+ <span class="ml-1.5">Record Payment</span></a>
+          </div>
+        </header>
+
+        <div class="mx-auto max-w-400 space-y-6 p-4 sm:p-6 lg:p-7">
+          <section aria-label="School performance" class="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+            <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-900/2.5">
+              <p class="inline-flex rounded-md bg-emerald-50 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">Termly Fees Collected</p>
+              <p class="mt-2.5 text-[25px] font-extrabold leading-none tracking-tight text-ink">₦14,850,000</p>
+              <p class="mt-2.5 text-xs text-slate-500">82.5% of ₦18.0M expected</p>
+            </article>
+            <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-900/2.5">
+              <p class="inline-flex rounded-md bg-amber-50 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-amber-700">Outstanding Debtors</p>
+              <p class="mt-2.5 text-[25px] font-extrabold leading-none tracking-tight text-ink">₦3,150,000</p>
+              <p class="mt-2.5 text-xs text-slate-500">48 students owing balance</p>
+            </article>
+            <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-900/2.5">
+              <p class="inline-flex rounded-md bg-blue-50 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-blue-700">Active Enrolment</p>
+              <p class="mt-2.5 text-[25px] font-extrabold leading-none tracking-tight text-ink">420 Students</p>
+              <p class="mt-2.5 text-xs text-slate-500">18 Classes · 34 Staff</p>
+            </article>
+            <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-900/2.5">
+              <p class="inline-flex rounded-md bg-violet-50 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-violet-700">SaaS Subscription</p>
+              <p class="mt-2.5 text-[25px] font-extrabold leading-none tracking-tight text-ink">₦210,000 / term</p>
+              <p class="mt-2.5 text-xs text-slate-500">₦500/student · Paid (Paystack)</p>
+            </article>
+          </section>
+
+          <section class="grid items-start gap-5 xl:grid-cols-[minmax(0,1.8fr)_minmax(340px,0.95fr)]">
+            <article id="fee-collections" class="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div class="mb-4">
+                <h2 class="text-base font-extrabold text-ink">Live School Fee Collections</h2>
+                <p class="mt-1 text-xs text-slate-500">Paystack &amp; bank transfer · Automatic WhatsApp and parent portal receipts</p>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-172.5 border-collapse text-left text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-[11px] font-bold text-slate-600">
+                      <th scope="col" class="px-3 py-2.5">Student Name</th>
+                      <th scope="col" class="px-3 py-2.5">Class</th>
+                      <th scope="col" class="px-3 py-2.5">Amount Paid</th>
+                      <th scope="col" class="px-3 py-2.5">Channel</th>
+                      <th scope="col" class="px-3 py-2.5">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr><th scope="row" class="px-3 py-3 font-extrabold text-ink">Chinedu Adeyemi</th><td class="px-3 py-3 text-slate-600">SS 2 Science</td><td class="px-3 py-3 font-extrabold text-ink">₦85,000</td><td class="px-3 py-3 text-slate-600">Paystack Card</td><td class="px-3 py-3"><span class="inline-flex min-w-19 justify-center rounded-full bg-emerald-50 px-2.5 py-1 font-bold text-emerald-800">Cleared</span></td></tr>
+                    <tr><th scope="row" class="px-3 py-3 font-extrabold text-ink">Zainab Abdullahi</th><td class="px-3 py-3 text-slate-600">JSS 2B</td><td class="px-3 py-3 font-extrabold text-ink">₦65,000</td><td class="px-3 py-3 text-slate-600">Bank Transfer</td><td class="px-3 py-3"><span class="inline-flex min-w-19 justify-center rounded-full bg-emerald-50 px-2.5 py-1 font-bold text-emerald-800">Cleared</span></td></tr>
+                    <tr><th scope="row" class="px-3 py-3 font-extrabold text-ink">Tobi Adeyemi</th><td class="px-3 py-3 text-slate-600">Primary 5</td><td class="px-3 py-3 font-extrabold text-ink">₦35,000</td><td class="px-3 py-3 text-slate-600">USSD (*737#)</td><td class="px-3 py-3"><span class="inline-flex min-w-19 justify-center rounded-full bg-amber-50 px-2.5 py-1 font-bold text-amber-800">Part paid</span></td></tr>
+                    <tr><th scope="row" class="px-3 py-3 font-extrabold text-ink">Emeka Nwosu</th><td class="px-3 py-3 text-slate-600">SS 1 Science</td><td class="px-3 py-3 font-extrabold text-ink">₦85,000</td><td class="px-3 py-3 text-slate-600">Paystack Titan</td><td class="px-3 py-3"><span class="inline-flex min-w-19 justify-center rounded-full bg-emerald-50 px-2.5 py-1 font-bold text-emerald-800">Cleared</span></td></tr>
+                    <tr><th scope="row" class="px-3 py-3 font-extrabold text-ink">Aisha Danjuma</th><td class="px-3 py-3 text-slate-600">JSS 1A</td><td class="px-3 py-3 font-extrabold text-ink">₦40,000</td><td class="px-3 py-3 text-slate-600">Bank Transfer</td><td class="px-3 py-3"><span class="inline-flex min-w-19 justify-center rounded-full bg-amber-50 px-2.5 py-1 font-bold text-amber-800">Part paid</span></td></tr>
+                    <tr><th scope="row" class="px-3 py-3 font-extrabold text-ink">David Olatunji</th><td class="px-3 py-3 text-slate-600">SS 3 Arts</td><td class="px-3 py-3 font-extrabold text-ink">₦90,000</td><td class="px-3 py-3 text-slate-600">Paystack Card</td><td class="px-3 py-3"><span class="inline-flex min-w-19 justify-center rounded-full bg-emerald-50 px-2.5 py-1 font-bold text-emerald-800">Cleared</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article id="student-id" class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div class="mb-4">
+                <h2 class="text-base font-extrabold text-ink">Digital School ID &amp; Portal</h2>
+                <p class="mt-1 text-xs text-slate-500">Instant gate verification and parent login</p>
+              </div>
+              <div class="overflow-hidden rounded-xl bg-navy p-4 text-white">
+                <div class="-mx-4 -mt-4 mb-4 rounded-t-xl bg-emerald-700 px-4 py-3">
+                  <p class="text-[11px] font-extrabold">CRESTVIEW INT'L ACADEMY</p>
+                  <p class="mt-0.5 text-[10px] text-emerald-100">OFFICIAL STUDENT ID · 2026/2027</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="grid size-17 shrink-0 place-items-center rounded-xl bg-green text-xl font-extrabold">CA</div>
+                  <div class="min-w-0">
+                    <p class="font-extrabold">Chinedu Adeyemi</p>
+                    <p class="mt-1 text-[11px] text-slate-400">ID: STU-2026-104</p>
+                    <p class="mt-1 text-[11px] font-bold text-emerald-300">Class: SS 2 Science · Blood: O+</p>
+                  </div>
+                </div>
+                <div class="mt-4 rounded-lg bg-slate-800 px-3.5 py-3 text-[11px] font-bold text-slate-200">Parent Portal: Mrs. Adeyemi (2 Wards)</div>
+              </div>
+              <a href="pages/results.html" class="mt-3 flex min-h-10 items-center justify-center rounded-lg bg-green px-3 text-xs font-extrabold text-white transition-colors hover:bg-emerald-700">Open Report Card Engine (WAEC)</a>
+              <a href="pages/parents.html" class="mt-2 flex min-h-10 items-center justify-center rounded-lg bg-slate-100 px-3 text-xs font-extrabold text-slate-800 transition-colors hover:bg-slate-200">Send WhatsApp Fee Reminders</a>
+            </article>
+          </section>
+
+          <section aria-label="School services" class="grid gap-4 lg:grid-cols-3">
+            <article id="portal" class="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-5 pt-6">
+              <div class="absolute inset-x-0 top-0 h-1.5 bg-sky-500"></div>
+              <h2 class="text-[15px] font-extrabold text-ink">School Portal &amp; Live Attendance</h2>
+              <p class="mt-2 text-sm font-extrabold text-sky-600">96.4% Student Attendance Today</p>
+              <p class="mt-3 max-w-sm text-xs leading-5 text-slate-500">Daily class timetable, live roll call, and instant school circulars board.</p>
+            </article>
+            <article id="learning" class="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-5 pt-6">
+              <div class="absolute inset-x-0 top-0 h-1.5 bg-green"></div>
+              <h2 class="text-[15px] font-extrabold text-ink">NERDC Lesson Notes &amp; E-Learning</h2>
+              <p class="mt-2 text-sm font-extrabold text-emerald-700">142 Lesson Plans · 38 Videos</p>
+              <p class="mt-3 max-w-sm text-xs leading-5 text-slate-500">Curriculum-aligned lesson notes, scheme of work, and classroom video player.</p>
+            </article>
+            <article id="billing" class="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-5 pt-6">
+              <div class="absolute inset-x-0 top-0 h-1.5 bg-violet-500"></div>
+              <h2 class="text-[15px] font-extrabold text-ink">Proprietor SaaS Billing &amp; Onboarding</h2>
+              <p class="mt-2 text-sm font-extrabold text-violet-700">₦10,000–₦15,000 / Term</p>
+              <p class="mt-3 max-w-sm text-xs leading-5 text-slate-500">Self-serve school signup, .scholarbase.ng subdomain and Paystack checkout.</p>
+            </article>
+          </section>
+
+          <footer id="pricing" class="rounded-xl bg-navy px-6 py-6 text-white sm:px-7 sm:py-7">
+            <p class="text-base font-extrabold">ScholarBase <span class="text-slate-400">—</span> Complete Nigerian School Management SaaS</p>
+            <p class="mt-2 text-xs leading-5 text-slate-400">Includes: Overview · School Portal · Members &amp; ID Cards · Fees &amp; Debtors · WAEC Report Cards · Parent Portal · Resources · Library · cPanel</p>
+            <p class="mt-3 text-xs font-extrabold text-emerald-300">Ready for Pitch Decks, WhatsApp Demos &amp; Proprietor Onboarding</p>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Staff directory, employee profiles, duties, digital staff IDs, and attendance." />
+    <title>Staff &amp; ID Cards | ScholarBase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../dist/styles.css" />
+    <script src="staff.js" defer></script>
+  </head>
+  <body class="font-sans antialiased">
+    <div class="min-h-screen lg:pl-68">
+      <aside class="bg-navy text-slate-300 lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-68 lg:flex-col">
+        <div class="flex h-19 items-center gap-3 px-5"><div class="grid size-10 place-items-center rounded-xl bg-green font-extrabold text-white">SB</div><div><p class="text-sm font-extrabold text-white">ScholarBase</p><p class="text-[11px] text-slate-400">School SaaS · NG</p></div></div>
+        <nav aria-label="Main navigation" class="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:px-4">
+          <a href="../index.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">Overview Dashboard</a>
+          <a href="portal.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">School Portal</a>
+          <a href="members.html" aria-current="page" class="shrink-0 rounded-lg bg-green px-3.5 py-2.5 text-[13px] font-bold text-white">Members &amp; ID Cards</a>
+          <a href="fees.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">School Fees &amp; Debtors</a>
+          <a href="results.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">Report Cards &amp; Results</a>
+          <a href="parents.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">Parent Alerts &amp; Portal</a>
+          <a href="resources.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">Teaching Resources</a>
+          <a href="library.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">School Library &amp; Policies</a>
+          <a href="admin.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">Admin cPanel</a>
+          <a href="billing.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">Termly SaaS Billing</a>
+          <a href="pricing.html" class="shrink-0 rounded-lg px-3.5 py-2.5 text-[13px] hover:bg-white/8">Public Pricing &amp; Signup</a>
+        </nav>
+      </aside>
+
+      <main aria-label="Staff records" class="min-w-0">
+        <header class="flex min-h-19 flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-4 sm:px-7">
+          <div><p class="text-xs font-bold uppercase text-emerald-700">People &amp; identity</p><h1 class="mt-1 text-xl font-extrabold">Staff Members &amp; ID Cards</h1></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <nav aria-label="Member type" class="flex rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs font-bold"><a href="members.html" class="rounded-md px-3 py-2 text-slate-600 hover:text-ink">Students</a><a href="staff.html" aria-current="page" class="rounded-md bg-white px-3 py-2 text-emerald-800 shadow-sm">Staff</a></nav>
+            <button id="open-staff-form" type="button" class="rounded-lg bg-green px-4 py-2.5 text-xs font-bold text-white">+ Register staff</button>
+          </div>
+        </header>
+
+        <div class="mx-auto max-w-400 space-y-5 p-4 sm:p-6 lg:p-7">
+          <section aria-label="Staff summary" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <article class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs text-slate-500">Staff records</p><p id="staff-total" class="mt-2 text-2xl font-extrabold">0</p><p class="mt-1 text-xs text-slate-500">Teaching and operations</p></article>
+            <article class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs text-slate-500">Staff IDs active</p><p id="staff-id-total" class="mt-2 text-2xl font-extrabold">0</p><p id="staff-id-pending" class="mt-1 text-xs text-amber-700">0 cards pending</p></article>
+            <article class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs text-slate-500">Attendance marked today</p><p id="staff-attendance-total" class="mt-2 text-2xl font-extrabold">0 / 0</p><p id="staff-attendance-summary" class="mt-1 text-xs text-slate-500">No staff attendance saved</p></article>
+            <article class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs text-slate-500">Assigned duties</p><p id="staff-duty-total" class="mt-2 text-2xl font-extrabold">0</p><p class="mt-1 text-xs text-slate-500">For selected staff member</p></article>
+          </section>
+
+          <section id="staff-directory" class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div><h2 class="font-extrabold">Staff directory</h2><p id="staff-directory-count" class="mt-1 text-xs text-slate-500">Loading staff records</p></div>
+              <div class="flex flex-wrap gap-2">
+                <label class="sr-only" for="staff-search">Search staff name, employee ID, or email</label>
+                <input id="staff-search" type="search" placeholder="Name, employee ID, email" class="h-10 w-60 max-w-full rounded-lg border border-slate-200 px-3 text-xs" />
+                <label class="sr-only" for="staff-department-filter">Filter by department</label>
+                <select id="staff-department-filter" class="h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs"><option value="">All departments</option><option>Teaching</option><option>Administration</option><option>Operations</option><option>Student Support</option></select>
+              </div>
+            </div>
+            <div class="mt-4 overflow-x-auto rounded-lg border border-slate-200">
+              <table class="w-full min-w-175 text-left text-xs">
+                <thead class="bg-slate-100 text-[11px] font-bold text-slate-600"><tr><th scope="col" class="p-3">Staff member</th><th scope="col" class="p-3">Employee ID</th><th scope="col" class="p-3">Role</th><th scope="col" class="p-3">Department</th><th scope="col" class="p-3">Status</th><th scope="col" class="p-3">Profile</th></tr></thead>
+                <tbody id="staff-rows" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.8fr)]">
+            <article class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div class="flex items-start gap-3 border-b border-slate-100 pb-4">
+                <div id="staff-initials" class="grid size-14 shrink-0 place-items-center rounded-xl bg-emerald-100 text-lg font-extrabold text-emerald-800">—</div>
+                <div class="min-w-0 flex-1"><p class="text-[10px] font-extrabold uppercase text-emerald-700">Staff profile</p><h2 id="staff-name" class="mt-1 truncate text-lg font-extrabold">Select a staff member</h2><p id="staff-subtitle" class="mt-1 text-xs text-slate-500">Choose a record from the staff directory.</p></div>
+                <span id="staff-profile-status" class="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-800">Active</span>
+              </div>
+              <div class="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Employee ID</p><p id="staff-profile-id" class="mt-1 text-xs font-semibold text-ink">—</p></div>
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Role / position</p><p id="staff-role" class="mt-1 text-xs font-semibold text-ink">—</p></div>
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Department</p><p id="staff-department" class="mt-1 text-xs font-semibold text-ink">—</p></div>
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Employment type</p><p id="staff-employment-type" class="mt-1 text-xs font-semibold text-ink">—</p></div>
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Date of birth</p><p id="staff-dob" class="mt-1 text-xs font-semibold text-ink">—</p></div>
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Start date</p><p id="staff-start-date" class="mt-1 text-xs font-semibold text-ink">—</p></div>
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Phone</p><p id="staff-phone" class="mt-1 text-xs font-semibold text-ink">—</p></div>
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Work email</p><p id="staff-email" class="mt-1 break-all text-xs font-semibold text-ink">—</p></div>
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Supervisor</p><p id="staff-supervisor" class="mt-1 text-xs font-semibold text-ink">—</p></div>
+                <div><p class="text-[10px] font-bold uppercase text-slate-400">Emergency contact</p><p id="staff-emergency" class="mt-1 text-xs font-semibold text-ink">—</p></div>
+                <div class="sm:col-span-2"><p class="text-[10px] font-bold uppercase text-slate-400">Qualifications</p><p id="staff-qualifications" class="mt-1 text-xs font-semibold leading-5 text-ink">—</p></div>
+                <div class="sm:col-span-2"><p class="text-[10px] font-bold uppercase text-slate-400">Address</p><p id="staff-address" class="mt-1 text-xs font-semibold leading-5 text-ink">—</p></div>
+              </div>
+            </article>
+
+            <article class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div class="mb-4 flex items-start justify-between gap-2"><div><h2 class="font-extrabold">Digital staff ID</h2><p class="mt-1 text-xs text-slate-500">Employee identity card</p></div><span id="staff-card-status" class="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-800">Active</span></div>
+              <div id="digital-id-card" class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                <div class="flex items-center gap-2 bg-navy px-4 py-3 text-white"><div class="grid size-8 place-items-center rounded-lg bg-green text-[10px] font-extrabold">SB</div><div><p class="text-[10px] font-extrabold">CRESTVIEW INTERNATIONAL</p><p class="text-[9px] text-slate-300">ACADEMY · STAFF ID</p></div></div>
+                <div class="p-4"><div class="flex items-center gap-3"><div id="staff-card-initials" class="grid size-16 shrink-0 place-items-center rounded-lg bg-emerald-100 text-lg font-extrabold text-emerald-800">—</div><div class="min-w-0"><p id="staff-card-name" class="truncate text-sm font-extrabold text-ink">Select a staff member</p><p id="staff-card-role" class="mt-1 text-[11px] text-slate-500">Role —</p><p id="staff-card-id" class="mt-1 text-[10px] font-bold text-emerald-700">EMPLOYEE ID —</p></div></div><div class="mt-4 flex items-end justify-between border-t border-slate-100 pt-3"><div><p class="text-[9px] font-bold uppercase text-slate-400">Department</p><p id="staff-card-department" class="mt-1 text-[10px] font-bold text-ink">—</p><p class="mt-1 text-[9px] text-slate-500">Staff · 2026 / 2027</p></div><div class="rounded-lg border border-slate-200 px-2 py-1.5 text-center"><p class="text-[8px] font-bold uppercase text-slate-400">Verify</p><p class="mt-0.5 text-[9px] font-extrabold text-emerald-700">STAFF ID</p></div></div></div>
+              </div>
+              <div class="mt-3 flex gap-2"><button id="copy-staff-id" type="button" class="h-10 flex-1 rounded-lg border border-slate-200 px-3 text-xs font-bold text-slate-700 hover:bg-slate-50">Copy ID number</button><button id="print-staff-id" type="button" class="h-10 flex-1 rounded-lg bg-navy px-3 text-xs font-bold text-white hover:bg-slate-800">Print staff ID</button></div>
+              <p id="staff-card-status-message" class="mt-2 min-h-4 text-xs text-slate-500" role="status" aria-live="polite"></p>
+            </article>
+          </section>
+
+          <section class="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
+            <article class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div class="flex flex-wrap items-start justify-between gap-2"><div><h2 class="font-extrabold">Tasks &amp; duties</h2><p id="staff-duty-subtitle" class="mt-1 text-xs text-slate-500">Select a staff member to view assigned duties.</p></div><span id="staff-duty-progress" class="text-xs font-bold text-slate-500">0 complete</span></div>
+              <ul id="staff-duty-list" class="mt-3 divide-y divide-slate-100"></ul>
+            </article>
+            <article class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div class="flex flex-wrap items-start justify-between gap-2"><div><h2 class="font-extrabold">Staff attendance</h2><p class="mt-1 text-xs text-slate-500">Record a daily staff check-in and review history.</p></div><p id="staff-attendance-save-state" class="text-xs font-bold text-slate-500" role="status" aria-live="polite">No attendance saved yet</p></div>
+              <div class="mt-4 grid gap-3 sm:grid-cols-2"><label class="text-xs font-bold text-slate-600">Attendance date<input id="staff-attendance-date" type="date" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-normal text-ink" /></label><label class="text-xs font-bold text-slate-600">Status<select id="staff-attendance-status" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-normal text-ink"><option value="">Select status</option><option value="present">Present</option><option value="absent">Absent</option><option value="late">Late</option></select></label><label class="text-xs font-bold text-slate-600 sm:col-span-2">Note <span class="font-normal">(optional)</span><input id="staff-attendance-note" maxlength="120" placeholder="Check-in note" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label></div>
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-3"><div class="flex gap-2"><button type="button" data-attendance-quick="present" class="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100">Present</button><button type="button" data-attendance-quick="late" class="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100">Late</button><button type="button" data-attendance-quick="absent" class="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800 hover:bg-rose-100">Absent</button></div><button id="save-staff-attendance" type="button" class="h-10 rounded-lg bg-navy px-4 text-xs font-bold text-white hover:bg-slate-800">Save attendance</button></div>
+              <div class="mt-5 border-t border-slate-100 pt-4"><div class="flex items-center justify-between gap-2"><h3 class="text-xs font-extrabold">Recent attendance history</h3><span id="staff-history-summary" class="text-[10px] text-slate-500">0 records</span></div><div class="mt-3 overflow-x-auto"><table class="w-full min-w-130 text-left text-xs"><thead class="bg-slate-100 text-slate-600"><tr><th scope="col" class="p-2.5">Date</th><th scope="col" class="p-2.5">Status</th><th scope="col" class="p-2.5">Note</th></tr></thead><tbody id="staff-attendance-history" class="divide-y divide-slate-100"></tbody></table></div></div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="staff-dialog" class="w-[min(100%-2rem,700px)] rounded-xl border border-slate-200 p-0 shadow-xl backdrop:bg-navy/50">
+      <form id="staff-form" class="p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3"><div><h2 class="text-lg font-extrabold">Register staff member</h2><p class="mt-1 text-xs text-slate-500">Create an employee profile and digital ID record.</p></div><button id="close-staff-form" type="button" aria-label="Close staff registration form" class="grid size-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100">×</button></div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <label class="text-xs font-bold text-slate-600 sm:col-span-2">Full name<input name="name" required maxlength="80" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+          <label class="text-xs font-bold text-slate-600">Role / position<input name="role" required maxlength="80" placeholder="e.g. Mathematics Teacher" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+          <label class="text-xs font-bold text-slate-600">Department<select name="department" required class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-normal text-ink"><option>Teaching</option><option>Administration</option><option>Operations</option><option>Student Support</option></select></label>
+          <label class="text-xs font-bold text-slate-600">Date of birth<input name="dob" type="date" required class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+          <label class="text-xs font-bold text-slate-600">Employment start date<input name="startDate" type="date" required class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+          <label class="text-xs font-bold text-slate-600">Employment type<select name="employmentType" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-normal text-ink"><option>Full-time</option><option>Part-time</option><option>Contract</option></select></label>
+          <label class="text-xs font-bold text-slate-600">Phone<input name="phone" type="tel" required maxlength="30" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+          <label class="text-xs font-bold text-slate-600">Work email<input name="email" type="email" required maxlength="100" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+          <label class="text-xs font-bold text-slate-600">Emergency contact<input name="emergency" required maxlength="100" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+          <label class="text-xs font-bold text-slate-600">Supervisor<input name="supervisor" maxlength="80" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+          <label class="text-xs font-bold text-slate-600 sm:col-span-2">Qualifications<input name="qualifications" maxlength="160" placeholder="Degree, certification, or trade" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+          <label class="text-xs font-bold text-slate-600 sm:col-span-2">Address<input name="address" maxlength="160" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 font-normal text-ink" /></label>
+        </div>
+        <p id="staff-form-status" class="mt-3 min-h-4 text-xs text-rose-700" role="status" aria-live="polite"></p>
+        <div class="mt-4 flex justify-end gap-2"><button id="cancel-staff-form" type="button" class="h-10 rounded-lg border border-slate-200 px-4 text-xs font-bold text-slate-700">Cancel</button><button type="submit" class="h-10 rounded-lg bg-green px-4 text-xs font-bold text-white">Create staff profile</button></div>
+      </form>
+    </dialog>
+  </body>
+</html>

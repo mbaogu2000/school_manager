@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #111827;
+  --color-navy: #101a2d;
+  --color-green: #0eaf7d;
+  --color-mist: #f5f7fa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background: var(--color-mist);
+    color: var(--color-ink);
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #digital-id-card,
+  #digital-id-card * {
+    visibility: visible !important;
+  }
+
+  #digital-id-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 85.6mm;
+    min-height: 54mm;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
